@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bongani Ntshumayelo | SOC Analyst &amp; Cybersecurity Portfolio</title>
+  <meta name="description" content="Bongani Ntshumayelo — Cybersecurity Analyst, SOC Analyst, Threat Hunter. Portfolio, lab environment, projects and certifications.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       BOOT SEQUENCE — fullscreen terminal, plays before the site
+  ============================================================= -->
+  <section id="boot-screen" aria-label="System boot sequence">
+    <div class="boot-scanlines" aria-hidden="true"></div>
+    <div class="boot-terminal">
+      <pre class="boot-border" aria-hidden="true">██████████████████████████████████████████████████</pre>
+
+      <div id="boot-lines" class="boot-lines" role="log" aria-live="polite"></div>
+
+      <div class="boot-progress-wrap" id="boot-progress-wrap" hidden>
+        <span class="boot-progress-bar" id="boot-progress-bar" aria-hidden="true"></span>
+        <span class="boot-progress-pct" id="boot-progress-pct">0%</span>
+      </div>
+
+      <div id="boot-access" class="boot-access" hidden>
+        <p class="boot-access-granted">ACCESS GRANTED</p>
+        <p class="boot-welcome">Welcome,</p>
+        <h1 class="boot-name">Bongani Ntshumayelo</h1>
+        <ul class="boot-roles">
+          <li>SOC Analyst</li>
+          <li>Penetration Testing</li>
+          <li>Threat Hunting</li>
+        </ul>
+        <button id="enter-btn" class="enter-btn" type="button">
+          <span>[ ENTER ]</span>
+        </button>
+      </div>
+
+      <pre class="boot-border" aria-hidden="true">██████████████████████████████████████████████████</pre>
+    </div>
+  </section>
+
+  <!-- Glitch transition overlay -->
+  <div id="glitch-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN SITE — hidden until ENTER is pressed
+  ============================================================= -->
+  <div id="site" hidden>
+
+    <!-- animated background grid + particles, sits behind everything -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- live threat feed ticker, appears periodically -->
+    <div id="live-feed" class="live-feed" role="status" aria-live="polite"></div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="site-header">
+      <nav class="navbar" aria-label="Primary">
+        <a href="#hero" class="logo" id="logo-trigger" aria-label="Home / secret trigger">
+          <span class="logo-bracket">[</span>BN<span class="logo-bracket">]</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certs</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="status-pill" id="status-pill">
+          <span class="status-dot"></span> SYSTEM ONLINE
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section id="hero" class="section hero">
+        <div class="hero-scan" aria-hidden="true"></div>
+        <p class="eyebrow">// SESSION AUTHENTICATED</p>
+        <h1 class="hero-name">BONGANI NTSHUMAYELO</h1>
+        <p class="hero-role">
+          <span id="role-rotator">Cybersecurity Analyst</span><span class="cursor-blink">_</span>
+        </p>
+        <div class="hero-actions">
+          <a href="#resume" class="btn btn-primary">Download CV</a>
+          <a href="https://github.com/B-cypher0" target="_blank" rel="noopener" class="btn btn-outline">View GitHub</a>
+          <a href="https://www.linkedin.com/in/bongani-ntshumayelo-50a810392" class="btn btn-outline" id="linkedin-link">LinkedIn</a>
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span>SCROLL</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section id="about" class="section">
+        <h2 class="section-title"><span class="title-index">01</span> About</h2>
+        <div class="about-grid">
+          <div class="about-bio">
+            <p>
+              I'm a final-year Computer Science student building toward a career defending networks,
+              not just building on top of them. My background is hands-on: I design and ship full-stack
+              systems end to end, which means when I study an attack surface, I understand it from the
+              database up — not just from a scanner's output.
+            </p>
+            <p>
+              My focus is the blue team side of security: monitoring, detection, incident response, and
+              the discipline of knowing a system well enough to know when something in it is wrong.
+              I'm currently building lab environments, working through Network+ and Security+, and
+              logging hours in TryHackMe and Hack The Box.
+            </p>
+            <p class="mission">
+              <span class="mission-label">Mission:</span> earn a seat on a SOC team, learn from analysts
+              who've seen real incidents, and grow into a threat hunter who understands both how systems
+              are built and how they're broken.
+            </p>
+          </div>
+          <div class="about-timeline">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <p class="timeline-year">Now</p>
+              <p class="timeline-text">Final-year CS student — building security lab, studying for Security+</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <p class="timeline-year">In progress</p>
+              <p class="timeline-text">TryHackMe &amp; Hack The Box — practical offensive/defensive drills</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <p class="timeline-year">Next</p>
+              <p class="timeline-text">First SOC Analyst role — monitoring, triage, incident response</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS ============ -->
+      <section id="skills" class="section">
+        <h2 class="section-title"><span class="title-index">02</span> Skills</h2>
+        <div class="skills-grid" id="skills-grid">
+          <!-- populated by script.js -->
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+      <section id="projects" class="section">
+        <h2 class="section-title"><span class="title-index">03</span> Active Investigations</h2>
+        <div class="projects-grid" id="projects-grid">
+          <!-- populated by script.js -->
+        </div>
+      </section>
+
+      <!-- ============ CERTIFICATIONS ============ -->
+      <section id="certifications" class="section">
+        <h2 class="section-title"><span class="title-index">04</span> Certifications</h2>
+        <div class="cert-timeline" id="cert-timeline">
+          <!-- populated by script.js -->
+        </div>
+      </section>
+
+      <!-- ============ LAB ENVIRONMENT ============ -->
+      <section id="lab" class="section">
+        <h2 class="section-title"><span class="title-index">05</span> Lab Environment</h2>
+        <p class="section-sub">Home cybersecurity lab — isolated network for offensive and defensive practice.</p>
+        <div class="lab-grid">
+          <div class="lab-diagram" aria-label="Network diagram of home lab">
+            <svg viewBox="0 0 600 340" role="img" aria-labelledby="lab-svg-title">
+              <title id="lab-svg-title">Home lab network diagram</title>
+              <!-- hypervisor host -->
+              <rect x="240" y="20" width="120" height="40" rx="4" class="lab-node lab-node-core"/>
+              <text x="300" y="45" text-anchor="middle" class="lab-node-text">Hypervisor Host</text>
+
+              <line x1="300" y1="60" x2="120" y2="120" class="lab-link"/>
+              <line x1="300" y1="60" x2="300" y2="120" class="lab-link"/>
+              <line x1="300" y1="60" x2="480" y2="120" class="lab-link"/>
+
+              <rect x="60" y="120" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="120" y="145" text-anchor="middle" class="lab-node-text">Kali Linux</text>
+
+              <rect x="240" y="120" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="300" y="145" text-anchor="middle" class="lab-node-text">Windows Server</text>
+
+              <rect x="420" y="120" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="480" y="145" text-anchor="middle" class="lab-node-text">Windows 11</text>
+
+              <line x1="120" y1="160" x2="120" y2="220" class="lab-link"/>
+              <line x1="300" y1="160" x2="300" y2="220" class="lab-link"/>
+              <line x1="480" y1="160" x2="480" y2="220" class="lab-link"/>
+
+              <rect x="60" y="220" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="120" y="245" text-anchor="middle" class="lab-node-text">Security Onion</text>
+
+              <rect x="240" y="220" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="300" y="245" text-anchor="middle" class="lab-node-text">Splunk</text>
+
+              <rect x="420" y="220" width="120" height="40" rx="4" class="lab-node"/>
+              <text x="480" y="245" text-anchor="middle" class="lab-node-text">Ubuntu Server</text>
+
+              <line x1="120" y1="260" x2="300" y2="300" class="lab-link"/>
+              <line x1="480" y1="260" x2="300" y2="300" class="lab-link"/>
+              <rect x="240" y="290" width="120" height="40" rx="4" class="lab-node lab-node-core"/>
+              <text x="300" y="315" text-anchor="middle" class="lab-node-text">Isolated vSwitch</text>
+            </svg>
+          </div>
+          <ul class="lab-stack">
+            <li><span>Windows Server</span><em>Active Directory lab</em></li>
+            <li><span>Kali Linux</span><em>Offensive tooling</em></li>
+            <li><span>Windows 11</span><em>Endpoint simulation</em></li>
+            <li><span>Ubuntu Server</span><em>Service hosting</em></li>
+            <li><span>Splunk</span><em>Log aggregation / SIEM</em></li>
+            <li><span>Security Onion</span><em>Network monitoring / IDS</em></li>
+            <li><span>VirtualBox / VMware</span><em>Virtualization layer</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ RESUME ============ -->
+      <section id="resume" class="section resume-section">
+        <h2 class="section-title"><span class="title-index">06</span> Resume</h2>
+        <div class="resume-viewer">
+          <object data="assets/resume/resume.pdf" type="application/pdf" class="resume-embed" id="resume-embed">
+            <p class="resume-fallback">
+              No resume file detected. Drop your PDF at <code>assets/resume/resume.pdf</code> to enable the preview.
+            </p>
+          </object>
+        </div>
+        <div class="resume-actions">
+          <a href="assets/resume/resume.pdf" download class="btn btn-primary">Download CV</a>
+          <a href="assets/resume/resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Open Fullscreen</a>
+          <button class="btn btn-ghost" id="print-resume-btn" type="button">Print Resume</button>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section id="contact" class="section">
+        <h2 class="section-title"><span class="title-index">07</span> Contact</h2>
+        <div class="contact-grid">
+          <form class="contact-form" id="contact-form">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required placeholder="Your name">
+
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required placeholder="name@example.com">
+
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required placeholder="Transmit a message..."></textarea>
+
+            <button type="submit" class="btn btn-primary">Send Transmission</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/bongani-ntshumayelo-50a810392" id="contact-linkedin">linkedin.com/in/bongani-ntshumayelo</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/B-cypher0" target="_blank" rel="noopener">github.com/B-cypher0</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:bntshumayelob@gmail.com">bntshumayelob@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <span>Durban, KwaZulu-Natal, South Africa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Bongani Ntshumayelo — built from the terminal up.</p>
+    </footer>
+  </div>
+
+  <!-- ============================================================
+       ANALYST MODE — hidden terminal overlay (Konami code / 5x logo click)
+  ============================================================= -->
+  <div id="analyst-mode" hidden>
+    <div class="analyst-output" id="analyst-output"></div>
+    <div class="analyst-input-row">
+      <span class="analyst-prompt">bongani@soc:~$</span>
+      <input type="text" id="analyst-input" autocomplete="off" spellcheck="false" aria-label="Analyst mode terminal input">
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
