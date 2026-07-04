@@ -4,19 +4,16 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initBootSequence();
-  initBackgroundGrid();
-  initRoleRotator();
-  initSkills();
-  initProjects();
-  initCertifications();
-  initCVAnimation();
-  initScrollReveal();
-  initNav();
-  initContactForm();
-  initLiveFeed();
-  initAnalystMode();
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const inits = [
+    initBootSequence, initBackgroundGrid, initRoleRotator, initSkills,
+    initProjects, initCertifications, initCVAnimation, initScrollReveal,
+    initNav, initContactForm, initLiveFeed, initAnalystMode
+  ];
+  inits.forEach(fn => {
+    try { fn(); } catch (err) { console.error(`${fn.name} failed:`, err); }
+  });
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
 
 /* ==========================================================================
