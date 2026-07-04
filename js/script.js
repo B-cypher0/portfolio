@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSkills();
   initProjects();
   initCertifications();
+  initCVAnimation();
   initScrollReveal();
   initNav();
   initContactForm();
@@ -519,6 +520,139 @@ function initAnalystMode() {
       printLine(`command not found: ${raw}`);
     }
   });
+}
+
+/* ==========================================================================
+   ANIMATED CV TERMINAL
+   ========================================================================== */
+
+function initCVAnimation() {
+  const section = document.getElementById('resume');
+  const body = document.getElementById('cv-terminal-body');
+  if (!section || !body) return;
+
+  const cvData = {
+    summary: "Computer Science and Information Technology graduate with a strong foundation in software development, operating systems, and networking concepts. Passionate about network engineering, with a keen interest in designing, managing, and securing network infrastructures.",
+    education: [
+      { period: '2022 \u2013 2026', place: 'University of KwaZulu-Natal', detail: 'BSc Computer Science and Information Technology' }
+    ],
+    honors: [
+      {
+        date: 'Jun 2025',
+        title: 'STEC@UKZN outreach',
+        detail: "Featured for participation in UKZN's Science and Technology Education Centre outreach visit to Mofu Primary School, Pinetown district.",
+        link: 'https://ndabaonline.ukzn.ac.za/StoryPrinter.aspx?id=16618'
+      }
+    ],
+    skills: {
+      'Networking': ['TCP/IP', 'DNS', 'DHCP', 'LAN/WAN topologies', 'Routing & switching', 'Troubleshooting'],
+      'Programming': ['C#', 'Java', 'C++'],
+      'Systems & tools': ['Linux/Unix', 'Windows Server', 'Wireshark', 'Cisco Packet Tracer']
+    },
+    languages: ['English (first additional language)'],
+    reference: {
+      name: 'Dr. Dalia Varghese',
+      role: 'Academic Development Officer, University of KwaZulu-Natal',
+      email: 'Varghesed@ukzn.ac.za',
+      phone: '031 260 8392'
+    }
+  };
+
+  let played = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !played) {
+        played = true;
+        runCVSequence();
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  observer.observe(section);
+
+  function addLine(text, cls, delay) {
+    return new Promise(resolve => {
+      setTimeout(() => {
+        const p = document.createElement('p');
+        p.className = 'cv-line ' + (cls || '');
+        p.textContent = text;
+        body.appendChild(p);
+        resolve();
+      }, delay);
+    });
+  }
+
+  async function runCVSequence() {
+    await addLine('$ cat profile.json', 'cmd', 0);
+    await addLine(cvData.summary, 'dim', 300);
+    await addLine('$ status: open to SOC Analyst roles', 'cmd', 500);
+    renderBlocks();
+  }
+
+  function makeCard(html) {
+    const div = document.createElement('div');
+    div.className = 'cv-card';
+    div.innerHTML = html;
+    return div;
+  }
+
+  function renderBlocks() {
+    const wrap = document.createElement('div');
+    wrap.className = 'cv-blocks';
+    body.appendChild(wrap);
+
+    cvData.education.forEach(ed => {
+      wrap.appendChild(makeCard(`
+        <h4>Education</h4>
+        <p>${ed.period}</p>
+        <p>${ed.place}</p>
+        <p>${ed.detail}</p>
+      `));
+    });
+
+    cvData.honors.forEach(h => {
+      wrap.appendChild(makeCard(`
+        <h4>Honors &amp; awards</h4>
+        <p>${h.date} &mdash; ${h.title}</p>
+        <p>${h.detail}</p>
+        <a href="${h.link}" target="_blank" rel="noopener">View feature &rarr;</a>
+      `));
+    });
+
+    Object.entries(cvData.skills).forEach(([cat, items]) => {
+      wrap.appendChild(makeCard(`
+        <h4>${cat}</h4>
+        <div class="cv-tags">${items.map(i => `<span class="cv-tag">${i}</span>`).join('')}</div>
+      `));
+    });
+
+    wrap.appendChild(makeCard(`
+      <h4>Languages</h4>
+      <p>${cvData.languages.join(', ')}</p>
+    `));
+
+    const r = cvData.reference;
+    wrap.appendChild(makeCard(`
+      <h4>Reference</h4>
+      <p>${r.name}</p>
+      <p>${r.role}</p>
+      <p>${r.email} &middot; ${r.phone}</p>
+    `));
+
+    const cards = wrap.querySelectorAll('.cv-card');
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          cardObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach((c, i) => {
+      c.style.transitionDelay = (i * 70) + 'ms';
+      cardObserver.observe(c);
+    });
+  }
 }
 
 /* ==========================================================================
